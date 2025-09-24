@@ -1,0 +1,94 @@
+<p></p>
+
+@php
+    $planes = App\Models\TouristPlan::latest()->limit(3)->get();
+@endphp
+
+<div class="container-fluid" style="background: #fff; padding: 50px;">
+    <div class="container">
+        <div class="card-container" style="margin-bottom: 60px;">
+            <h3 class="variation-title"
+                style="font-size: 1.8rem; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 30px; text-align: center; color: #d4af37; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);">
+                Planes Turísticos</h3>
+            <div class="row justify-content-center">
+                @foreach ($planes as $plan)
+                    <div class="col-md-4">
+                        <div class="card h-100 card-v2 shadow"
+                            style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px;">
+                            <div class="position-relative">
+                                <a href="{{ url('planes/details/' . $plan->plan_slug) }}">
+                                    <img src="{{ asset($plan->plan_image) }}" alt="{{ $plan->plan_slug }}"
+     class="card-img-top img-fluid plan-img">
+
+                                </a>
+                                <div class="image-overlay">
+                                    <span class="fw-bold fs-5" style="font-family: 'Lora', serif;">¡Explora
+                                        Ahora!</span>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex" style="font-family: 'Lora', serif;">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title fw-bold" style="font-family: 'Cinzel', serif;">
+                                        <a href="{{ url('planes/details/' . $plan->plan_slug) }}"
+                                            class="text-decoration-none text-dark">
+                                            {{ str_replace('-', ' ', $plan->plan_slug) }}
+                                        </a>
+                                    </h5>
+                                    <p class="text-primary fw-bold">${{ $plan->price }} / persona</p>
+                                    <p class="card-text text-white¡ small">{{ Str::limit($plan->short_descp, 100) }}</p>
+                                    <ul class="list-unstyled small">
+                                        <li>
+                                            <i class="bx bx-stopwatch text-warning me-2"></i>
+                                            {{ $plan->duration }} horas
+                                        </li>
+                                        <li>
+                                            <i class="bx bx-calendar-alt text-warning me-2"></i>
+                                            {{ $plan->departure_time }}
+                                        </li>
+                                    </ul>
+
+                                </div>
+                                <a href="{{ url('planes/details/' . $plan->plan_slug) }}"
+                                    class="btn btn-outline-primary align-self-end ms-2">Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-v2 {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+    }
+
+    .card-v2 .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 139, 0.5);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+    }
+.plan-img {
+   
+    height: 250px; /* Altura fija opcional, ajustable */
+    object-fit: cover;
+    
+}
+
+    .card-v2:hover .image-overlay {
+        opacity: 1;
+    }
+</style>
